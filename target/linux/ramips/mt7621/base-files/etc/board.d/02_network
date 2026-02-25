@@ -100,6 +100,7 @@ ramips_setup_interfaces()
 	mikrotik,routerboard-m33g|\
 	mts,wg430223|\
 	oraybox,x3a|\
+	perenio,pejir01-34-BA|\
 	renkforce,ws-wn530hp3-a|\
 	xiaomi,mi-router-3g|\
 	xiaomi,mi-router-3g-v2|\
@@ -337,6 +338,12 @@ ramips_setup_macs()
 		;;
 	netgear,wax214v2)
 		lan_mac=$(mtd_get_mac_ascii Config ethaddr)
+		label_mac=$lan_mac
+		;;
+	perenio,pejir01-34-BA)
+		local config="$(dd if=/dev/mtd$(find_mtd_index idata) bs=1 skip=19 count=474)"
+		wan_mac="$(echo "$config" | awk '/option mac_wan/{gsub("'\''","");print $3}')"
+		lan_mac="$(echo "$config" | awk '/option mac_lan/{gsub("'\''","");print $3}')"
 		label_mac=$lan_mac
 		;;
 	yuncore,ax820)

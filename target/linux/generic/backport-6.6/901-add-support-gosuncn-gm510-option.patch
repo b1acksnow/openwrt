@@ -1,0 +1,12 @@
+Index: linux-6.6.119/drivers/usb/serial/option.c
+===================================================================
+--- linux-6.6.119.orig/drivers/usb/serial/option.c
++++ linux-6.6.119/drivers/usb/serial/option.c
+@@ -2421,6 +2421,7 @@ static const struct usb_device_id option
+	{ USB_DEVICE_INTERFACE_CLASS(0x305a, 0x1404, 0xff) },			/* GosunCn GM500 RNDIS */
+	{ USB_DEVICE_INTERFACE_CLASS(0x305a, 0x1405, 0xff) },			/* GosunCn GM500 MBIM */
+	{ USB_DEVICE_INTERFACE_CLASS(0x305a, 0x1406, 0xff) },			/* GosunCn GM500 ECM/NCM */
++	{ USB_DEVICE_INTERFACE_CLASS(0x305a, 0x1415, 0xff) },                   /* GosunCn GM510 ECM/NCM */
+	{ USB_DEVICE(0x33f8, 0x0104),						/* Rolling RW101-GL (laptop RMNET) */
+	  .driver_info = RSVD(4) | RSVD(5) },
+	{ USB_DEVICE_INTERFACE_CLASS(0x33f8, 0x0115, 0xff),			/* Rolling RW135-GL (laptop MBIM) */
